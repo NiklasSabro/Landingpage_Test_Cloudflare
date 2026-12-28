@@ -189,6 +189,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .foam{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sizehint{background:var(--sand);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
 .sizehint b{color:var(--ink)}
+.pk-price{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
+.pk-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.pk-final{font-family:var(--font-display);font-size:32px;font-weight:600;line-height:1}
+.pk-row s{color:var(--muted);font-size:15px}
+.pk-chip{align-self:center;background:var(--good);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px}
+.pk-sub{font-size:13px;color:var(--muted)}
+.pk-sub b{color:var(--good)}
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px}
 .checks li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;margin-top:2px}
@@ -472,7 +479,11 @@ footer a{color:#CDBFB2}
         <li><span><b>Allergikerfreundlich:</b> alle Teile aus hochwertigen Materialien</span></li>
       </ul>
 
-      <a class="btn btn--go js-buy" href="#"><span>Ins Warenkörbchen</span><span>– 5&nbsp;€ gespart</span></a>
+      <div class="pk-price">
+        <div class="pk-row"><b class="pk-final num js-p-final">219,80 €</b><s class="num js-p-compare">294,70 €</s><span class="pk-chip num js-p-pct">−25 %</span></div>
+        <p class="pk-sub">Du sparst <b class="num js-p-savetotal">74,90 €</b> · inkl. <span class="js-amt">5</span>&nbsp;€ mit <span class="js-code">RELAX5</span>, im Warenkorb automatisch abgezogen</p>
+      </div>
+      <a class="btn btn--go js-buy" href="#"><span>Ins Warenkörbchen</span><span class="js-cta-save">– 74,90&nbsp;€ gespart</span></a>
       <div class="assure">
         <div><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg>Versand durch SABRO aus Deutschland</div>
         <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>100 Tage Probeschlafen für das KUDDE</div>
@@ -585,7 +596,7 @@ footer a{color:#CDBFB2}
           <span class="codeline">Code <b class="js-code">RELAX5</b> wird im Warenkorb automatisch abgezogen</span>
         </div>
         <div class="urgent">Der Code gilt nur noch heute · <b class="num" id="t-inline">00:00:00</b></div>
-        <a class="btn btn--dark js-buy" href="#"><span>Ins Warenkörbchen</span><span>– 5&nbsp;€ gespart</span></a>
+        <a class="btn btn--dark js-buy" href="#"><span>Ins Warenkörbchen</span><span class="js-cta-save">– 74,90&nbsp;€ gespart</span></a>
         <p class="secure">🔒 Du kommst direkt in den SABRO-Warenkorb, der Rabatt ist schon abgezogen.</p>
       </div>
     </div>
@@ -836,7 +847,7 @@ footer a{color:#CDBFB2}
       </div>
       <p class="num"><b class="js-variant-meta">stone · L (80 × 100 cm) · Standard</b><br>statt <s class="js-p-compare">294,70 €</s> nur <b class="js-p-final" style="font-size:20px">219,80 €</b></p>
     </div>
-    <a class="btn btn--light js-buy" href="#"><span>Ins Warenkörbchen</span><span>– 5&nbsp;€ gespart</span></a>
+    <a class="btn btn--light js-buy" href="#"><span>Ins Warenkörbchen</span><span class="js-cta-save">– 74,90&nbsp;€ gespart</span></a>
     <a class="small" href="#produkt" style="color:#CDBFB2;text-align:center">Farbe oder Größe ändern</a>
   </div>
 </section>
@@ -851,7 +862,7 @@ footer a{color:#CDBFB2}
 <div class="sticky" id="sticky">
   <div class="wrap">
     <div class="p"><b class="js-p-final">219,80 €</b><small class="js-variant-meta">stone · L · Standard</small></div>
-    <a class="btn btn--go js-buy" href="#"><span>Ins Warenkörbchen</span><span>– 5&nbsp;€ gespart</span></a>
+    <a class="btn btn--go js-buy" href="#"><span>Ins Warenkörbchen</span><span class="js-cta-save">– 74,90&nbsp;€ gespart</span></a>
   </div>
 </div>
 
@@ -976,6 +987,9 @@ function render(){
   setAll(".js-p-final", eur(final));
   setAll(".js-p-compare", eur(pr.c));
   setAll(".js-p-save", `Du sparst ${eur(totalSave)} (−${Math.round(totalSave/pr.c*100)} %)`);
+  setAll(".js-p-pct", `−${Math.round(totalSave/pr.c*100)} %`);
+  setAll(".js-p-savetotal", eur(totalSave));
+  setAll(".js-cta-save", `– ${eur(totalSave)} gespart`);
   $(".js-offer-img").src = img(COLORS[state.color].imgs[0], 900);
 
   const vid = V[`${state.color}|${state.size}|${state.foam}`];
