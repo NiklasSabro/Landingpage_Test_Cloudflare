@@ -108,6 +108,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .deal-sum{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;border-top:1px dashed #C9A77E;padding-top:8px;font-size:13px;font-weight:600;text-align:center}
 .deal-eq{font-size:20px;font-weight:700;color:var(--caramel)}
 .deal-sum b{color:#fff;background:var(--good);padding:3px 9px;border-radius:6px;white-space:nowrap;font-size:16px}
+.deal-note{font-size:13px;color:#5E4D3E;margin-top:-4px}
 .deal-foot{font-size:12px;color:#5E4D3E}
 @media (max-width:370px){.deal-part b{font-size:14px}}
 .hero-sticker{position:absolute;top:10px;left:10px;width:84px;height:84px;border-radius:50%;background:var(--good);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(-8deg);border:2px solid #fff}
@@ -324,14 +325,15 @@ footer a{color:#CDBFB2}
     <h1>Das Hundebett, in dem sich dein Hund <em class="hl">endlich ganz ausstreckt.</em></h1>
     <p class="hero-sub">All-in Relax Bundle: <b>KUDDE Hundebett</b> + <b>MJUCK Einlage</b> + <b>MJUCKIS Kissen</b></p>
 
-    <a class="deal" href="#angebot" aria-label="Zum Angebot: bis zu 84,90 Euro sparen">
+    <a class="deal" href="#angebot" aria-label="Zum Angebot: bis zu 26 Prozent beziehungsweise 84,90 Euro sparen">
       <span class="deal-kicker">Dein Preisvorteil heute</span>
-      <span class="deal-big">Bis zu <b class="js-maxtotal">84,90&nbsp;€</b> sparen</span>
+      <span class="deal-big">Spare bis zu <b>−<span class="js-maxpct">26</span>&nbsp;%</b></span>
+      <span class="deal-note">inkl. <span class="js-amt">5</span>&nbsp;€ extra mit Code <span class="js-code">RELAX5</span>, im Vergleich zum Einzelkauf</span>
       <span class="deal-calc">
         <span class="deal-part"><b>bis zu <span class="js-maxbundle">79,90&nbsp;€</span></b><small>Bundle-Vorteil</small></span>
         <span class="deal-op" aria-hidden="true">+</span>
         <span class="deal-part"><b><span class="js-amt">5</span>&nbsp;€ extra</b><small>mit Code <span class="js-code">RELAX5</span></small></span>
-        <span class="deal-sum"><span class="deal-eq" aria-hidden="true">=</span> <b>bis zu −<span class="js-maxpct">26</span>&nbsp;%</b> günstiger als einzeln gekauft</span>
+        <span class="deal-sum"><span class="deal-eq" aria-hidden="true">=</span> <b>bis zu <span class="js-maxtotal">84,90&nbsp;€</span></b> gespart</span>
       </span>
       <span class="deal-foot">Rabatt wird im Warenkorb automatisch abgezogen · Ersparnis je nach Größe</span>
     </a>
